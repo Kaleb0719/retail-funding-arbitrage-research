@@ -1,0 +1,50 @@
+{
+  "lookback_days": 14,
+  "data_dir": "data",
+  "output_dir": "outputs",
+  "capital_usdt": [100, 300, 500, 1000, 3000, 10000],
+  "leverage": [1, 2, 3],
+  "entry_minutes_before_funding": [1, 3, 5, 10, 15],
+  "exit_seconds_after_funding": [10, 30, 60, 180, 300],
+  "api_delay_seconds": [0.5, 1, 3, 5, 10],
+  "thresholds": {
+    "base": 0.0005,
+    "conservative": 0.001,
+    "very_conservative": 0.002
+  },
+  "fees": {
+    "binance": {"maker": 0.00018, "taker": 0.00045},
+    "bybit": {"maker": 0.00020, "taker": 0.00055}
+  },
+  "execution_modes": {
+    "all_taker": {"binance": "taker", "bybit": "taker", "fill_rate": 1.0},
+    "binance_maker_bybit_taker": {"binance": "maker", "bybit": "taker", "fill_rate": 1.0},
+    "both_maker_30": {"binance": "maker", "bybit": "maker", "fill_rate": 0.30},
+    "both_maker_50": {"binance": "maker", "bybit": "maker", "fill_rate": 0.50},
+    "both_maker_70": {"binance": "maker", "bybit": "maker", "fill_rate": 0.70}
+  },
+  "buckets": {
+    "A": ["BTCUSDT", "ETHUSDT"],
+    "B": ["SOLUSDT", "XRPUSDT", "DOGEUSDT", "ADAUSDT", "LINKUSDT", "AVAXUSDT", "LTCUSDT"],
+    "C_seed": ["ALPACAUSDT", "1000PEPEUSDT", "WIFUSDT", "MEMEUSDT", "AIUSDT", "ORDIUSDT", "ENAUSDT", "PENDLEUSDT", "TIAUSDT", "SUIUSDT", "SEIUSDT", "BONKUSDT"]
+  },
+  "slippage_bps": {
+    "A": {"low": 0.5, "base": 1.5, "high": 3.0},
+    "B": {"low": 2.0, "base": 6.0, "high": 10.0},
+    "C": {"low": 5.0, "base": 17.5, "high": 30.0}
+  },
+  "risk_buffers_bps": {
+    "partial_fill": 2.0,
+    "one_leg": 5.0,
+    "api_delay_per_second": 0.35,
+    "basis": 3.0,
+    "residual_delta": 1.0
+  },
+  "stress": {
+    "slippage_multipliers": [1, 2, 5],
+    "funding_multipliers": [1, 0.5, -1],
+    "wick_shocks": [0.03, 0.05, 0.10],
+    "maintenance_penalty_bps": 25,
+    "order_fail_penalty_bps": 20
+  }
+}

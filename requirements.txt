@@ -1,0 +1,4 @@
+# Runtime dependencies used by src/*.py.
+pandas>=2.2.3,<3.0
+matplotlib>=3.9.2
+PyYAML>=6.0.2
